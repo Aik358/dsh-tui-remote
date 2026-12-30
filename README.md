@@ -25,6 +25,8 @@
 dsh plugin --profile dsh-tui add github:Aik358/dsh-tui-remote
 ```
 
+（安装 git 来源插件时 `pnpm` 会在本机调用 `git`，请确保 `git` 与 `node` 均在 `PATH` 中；若遇 DSH 版本兼容提示，按提示使用 `dsh plugin --profile dsh-tui allow-version` 确认。）
+
 或全局安装 CLI 入口（自动获得 `reflect-dsh-tui` 和 `reflect-init` 两个命令）：
 
 ```bash

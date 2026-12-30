@@ -60,9 +60,23 @@ function renderShimBody(spec, pkgRoot, nodeExe, platform) {
   return '#!/usr/bin/env sh\n# ' + spec.comment + '\nexec ' + esc(nodeExe) + ' ' + esc(entryPath) + ' "$@"\n';
 }
 
+// Resolve a real Node runtime binary. Inside Electron (e.g. DSH Desktop host) process.execPath is the
+// Electron app executable, which cannot run plain CLI scripts without ELECTRON_RUN_AS_NODE — find node.exe instead.
+export function resolvePureNodeExecutable(env = process.env) {
+  if (!process.versions.electron && isExecutableFile(process.execPath)) return process.execPath;
+  const isWin = process.platform === 'win32';
+  const exeName = isWin ? 'node.exe' : 'node';
+  const dirs = String(env.PATH || env.Path || '').split(isWin ? ';' : ':').filter(Boolean);
+  if (isWin) { dirs.push('C:\\Program Files\\nodejs'); }
+  for (const d of dirs) { const p = path.join(d, exeName); if (isExecutableFile(p)) return p; }
+  return process.execPath;
+}
+
+function isExecutableFile(p) { try { return fs.statSync(p).isFile(); } catch { return false; } }
+
 export function installShims(options = {}) {
   const pkgRoot = options.pkgRoot || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const nodeExe = options.nodeExe || process.execPath;
+  const nodeExe = options.nodeExe || resolvePureNodeExecutable(options.env || process.env);
   const dirs = options.dirs || resolveShimTargetDirs(options);
   const targetDir = dirs[0];
   if (!targetDir) return { ok: false, message: '未找到可写入的 shim 目标目录（可通过 --dir <路径> 或环境变量 REFLECT_SHIM_DIR 指定）', files: [] };
