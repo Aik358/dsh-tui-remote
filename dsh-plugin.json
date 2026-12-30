@@ -1,0 +1,67 @@
+{
+  "$schema": "urn:dsh-std:community-draft:dsh-plugin:0.15",
+  "manifestVersion": "0.15",
+  "id": "com.dsh-tui.reflect-backend",
+  "name": "dsh-tui-reflect-backend",
+  "version": "0.1.0",
+  "facets": {
+    "host": {
+      "entry": "backend.js",
+      "apiVersion": "v1alpha1"
+    }
+  },
+  "requires": {
+    "contracts": []
+  },
+  "permissions": [],
+  "contributes": {
+    "commands": [],
+    "x-dsh-tui": [
+      {
+        "apiVersion": "tui.dsh/v1alpha1",
+        "kind": "Backend",
+        "id": "com.dsh-tui.reflect-backend",
+        "name": "reflect_backend",
+        "spec": {
+          "id": "reflect",
+          "label": {
+            "text": "Reflect (Remote DSH Host)"
+          },
+          "shortLabel": "Reflect",
+          "product": "deepseek-harness-remote",
+          "capabilities": [
+            "permissions",
+            "questions",
+            "models",
+            "effort",
+            "modes",
+            "compact",
+            "commands",
+            "fork",
+            "rename",
+            "subagents",
+            "tasks",
+            "goals",
+            "context",
+            "inventory",
+            "pendingRetraction",
+            "images",
+            "color",
+            "rewind",
+            "transcript"
+          ],
+          "grants": [],
+          "unloadExport": "closeReflectPool",
+          "confirmation": {
+            "policy": "confirm"
+          }
+        }
+      }
+    ]
+  },
+  "subscriptions": [],
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/Aik358/dsh-tui-remote"
+  }
+}

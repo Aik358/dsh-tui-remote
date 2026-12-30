@@ -1,0 +1,48 @@
+{
+  "name": "dsh-tui-reflect-backend",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Third-party dsh-TUI backend bundle that maps dsh-TUI to an existing DeepSeek Harness Host (Desktop/Web) via official Remote API",
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "exports": {
+    ".": "./backend.js",
+    "./package.json": "./package.json",
+    "./dsh-plugin.json": "./dsh-plugin.json"
+  },
+  "files": [
+    "backend.js",
+    "src/",
+    "bin-reflect.mjs",
+    "init-page.mjs",
+    "dsh-plugin.json",
+    "cordis.patch.yml",
+    "README.md",
+    "tests/"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aik358/dsh-tui-remote.git"
+  },
+  "homepage": "https://github.com/Aik358/dsh-tui-remote#readme",
+  "bugs": {
+    "url": "https://github.com/Aik358/dsh-tui-remote/issues"
+  },
+  "bin": {
+    "reflect-dsh-tui": "./bin-reflect.mjs",
+    "reflect-init": "./init-page.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node tests/test-init-wizard.mjs && node tests/test-stdin-guard.mjs && node tests/test-shims.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
